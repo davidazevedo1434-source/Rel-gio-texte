@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu App de Relógio</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #282c34;
+            color: #61dafb;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+        }
+        #relogio {
+            font-size: 5rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #61dafb;
+            background: #1e2127;
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="relogio">00:00:00</div>
+
+    <script>
+        function atualizarRelogio() {
+            const agora = new Date();
+            
+            // Pega as horas, minutos e segundos
+            let horas = agora.getHours();
+            let minutos = agora.getMinutes();
+            let segundos = agora.getSeconds();
+
+            // Adiciona um zero à esquerda se for menor que 10
+            horas = horas < 10 ? '0' + horas : horas;
+            minutos = minutos < 10 ? '0' + minutos : minutos;
+            segundos = segundos < 10 ? '0' + segundos : segundos;
+
+            // Monta a string do horário
+            const horarioFormatado = `${horas}:${minutos}:${segundos}`;
+
+            // Atualiza o elemento no HTML
+            document.getElementById('relogio').textContent = horarioFormatado;
+        }
+
+        // Chama a função a cada 1000 milissegundos (1 segundo)
+        setInterval(atualizarRelogio, 1000);
+        
+        // Chama imediatamente para não esperar 1 segundo ao carregar a página
+        atualizarRelogio();
+    </script>
+
+</body>
+</html>
